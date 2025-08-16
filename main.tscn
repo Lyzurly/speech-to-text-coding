@@ -1,0 +1,359 @@
+[gd_scene load_steps=18 format=3 uid="uid://uctbhye5tmej"]
+
+[ext_resource type="Texture2D" uid="uid://dmkgf52uie38g" path="res://Assets/siren_pole.png" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://bjxjf5hndn7xd" path="res://device_setup.gd" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://d1dx7jlwm643l" path="res://control_sirens.gd" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://qjbr2hnkecrj" path="res://Assets/sirens.png" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b43a8rvxktimu" path="res://platform.tscn" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://d3tbg0kgp0bxs" path="res://spider.gd" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://8hvuyvrmoc15" path="res://Assets/spider.png" id="6_272bh"]
+[ext_resource type="Script" uid="uid://cmqt7thekg4kp" path="res://level.gd" id="7_kek77"]
+[ext_resource type="Script" uid="uid://dgbavuksr3dd1" path="res://finish.gd" id="9_kek77"]
+
+[sub_resource type="Gradient" id="Gradient_5vw27"]
+colors = PackedColorArray(0.536, 0.7472, 0.8, 1, 0.32, 0.546667, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kek77"]
+gradient = SubResource("Gradient_5vw27")
+fill_to = Vector2(0, 0.811966)
+
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_1bvp3"]
+
+[sub_resource type="Animation" id="Animation_1bvp3"]
+resource_name = "Pulse "
+length = 0.33
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control_sirens:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.835, 1.835), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lquwl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control_sirens:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7mycd"]
+_data = {
+&"Pulse": SubResource("Animation_1bvp3"),
+&"RESET": SubResource("Animation_lquwl")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4c57u"]
+radius = 30.57
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_272bh"]
+radius = 107.07
+
+[node name="Node2D" type="Node2D"]
+
+[node name="sky" type="TextureRect" parent="."]
+offset_left = -12.0
+offset_top = -1.0
+offset_right = 1161.0
+offset_bottom = 674.0
+texture = SubResource("GradientTexture2D_kek77")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("1_1bvp3")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="container_setup" type="MarginContainer" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Device_Input" type="OptionButton" parent="CanvasLayer/MarginContainer/container_setup"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 41
+fit_to_longest_item = false
+
+[node name="microphone" type="AudioStreamPlayer" parent="CanvasLayer/MarginContainer/container_setup"]
+stream = SubResource("AudioStreamMicrophone_1bvp3")
+autoplay = true
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/MarginContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Pole" type="Sprite2D" parent="CanvasLayer/MarginContainer/MarginContainer/Control"]
+texture = ExtResource("1_0xm2m")
+offset = Vector2(0, -50)
+
+[node name="Control_sirens" type="Control" parent="CanvasLayer/MarginContainer/MarginContainer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-5, -171)
+mouse_filter = 2
+script = ExtResource("2_1bvp3")
+
+[node name="jump_timer" type="Timer" parent="CanvasLayer/MarginContainer/MarginContainer/Control/Control_sirens"]
+unique_name_in_owner = true
+
+[node name="Sirens" type="Sprite2D" parent="CanvasLayer/MarginContainer/MarginContainer/Control/Control_sirens"]
+texture = ExtResource("2_h2yge")
+offset = Vector2(0, -170)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/MarginContainer/MarginContainer/Control"]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_7mycd")
+}
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+script = ExtResource("6_5vw27")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CircleShape2D_4c57u")
+
+[node name="TextureRect" type="TextureRect" parent="CharacterBody2D"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.155, 0.155)
+pivot_offset = Vector2(259.48, 254.345)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_272bh")
+
+[node name="level1" type="Node2D" parent="."]
+script = ExtResource("7_kek77")
+level = 1
+
+[node name="platform2" parent="level1" instance=ExtResource("5_7mycd")]
+position = Vector2(148, 544)
+level = 1
+
+[node name="platform" parent="level1" instance=ExtResource("5_7mycd")]
+position = Vector2(-90, 546)
+level = 1
+
+[node name="platform3" parent="level1" instance=ExtResource("5_7mycd")]
+position = Vector2(221, 482)
+level = 1
+
+[node name="platform4" parent="level1" instance=ExtResource("5_7mycd")]
+position = Vector2(297, 408)
+level = 1
+
+[node name="platform5" parent="level1" instance=ExtResource("5_7mycd")]
+position = Vector2(441, 329)
+level = 1
+
+[node name="platform6" parent="level1" instance=ExtResource("5_7mycd")]
+position = Vector2(545, 275)
+level = 1
+
+[node name="platform7" parent="level1" instance=ExtResource("5_7mycd")]
+position = Vector2(777, 270)
+level = 1
+
+[node name="platform8" parent="level1" instance=ExtResource("5_7mycd")]
+position = Vector2(959, 197)
+level = 1
+
+[node name="platform9" parent="level1" instance=ExtResource("5_7mycd")]
+position = Vector2(1098, 106)
+level = 1
+
+[node name="platform10" parent="level1" instance=ExtResource("5_7mycd")]
+visible = false
+position = Vector2(148, 544)
+level = 1
+
+[node name="platform11" parent="level1" instance=ExtResource("5_7mycd")]
+visible = false
+position = Vector2(148, 544)
+level = 1
+
+[node name="finish" type="Area2D" parent="level1"]
+position = Vector2(1258, -276)
+script = ExtResource("9_kek77")
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="level1/finish"]
+position = Vector2(-2, 360)
+shape = SubResource("CircleShape2D_272bh")
+
+[node name="level2" type="Node2D" parent="."]
+visible = false
+script = ExtResource("7_kek77")
+level = 2
+
+[node name="platform2" parent="level2" instance=ExtResource("5_7mycd")]
+position = Vector2(148, 544)
+level = 2
+
+[node name="platform" parent="level2" instance=ExtResource("5_7mycd")]
+position = Vector2(-72, 69)
+level = 2
+
+[node name="platform3" parent="level2" instance=ExtResource("5_7mycd")]
+position = Vector2(221, 482)
+level = 2
+
+[node name="platform4" parent="level2" instance=ExtResource("5_7mycd")]
+position = Vector2(297, 408)
+level = 2
+
+[node name="platform5" parent="level2" instance=ExtResource("5_7mycd")]
+position = Vector2(441, 329)
+level = 2
+
+[node name="platform6" parent="level2" instance=ExtResource("5_7mycd")]
+position = Vector2(545, 275)
+level = 2
+
+[node name="platform7" parent="level2" instance=ExtResource("5_7mycd")]
+position = Vector2(777, 270)
+level = 2
+
+[node name="platform8" parent="level2" instance=ExtResource("5_7mycd")]
+position = Vector2(959, 197)
+level = 2
+
+[node name="platform9" parent="level2" instance=ExtResource("5_7mycd")]
+position = Vector2(1098, 106)
+level = 2
+
+[node name="platform10" parent="level2" instance=ExtResource("5_7mycd")]
+visible = false
+position = Vector2(148, 544)
+level = 2
+
+[node name="platform11" parent="level2" instance=ExtResource("5_7mycd")]
+visible = false
+position = Vector2(148, 544)
+level = 2
+
+[node name="finish" type="Area2D" parent="level2"]
+position = Vector2(1267, -266)
+script = ExtResource("9_kek77")
+level = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="level2/finish"]
+position = Vector2(-2, 360)
+shape = SubResource("CircleShape2D_272bh")
+
+[node name="level3" type="Node2D" parent="."]
+visible = false
+script = ExtResource("7_kek77")
+level = 3
+
+[node name="platform2" parent="level3" instance=ExtResource("5_7mycd")]
+position = Vector2(148, 544)
+level = 3
+
+[node name="platform" parent="level3" instance=ExtResource("5_7mycd")]
+position = Vector2(-90, 546)
+level = 3
+
+[node name="platform3" parent="level3" instance=ExtResource("5_7mycd")]
+position = Vector2(221, 482)
+level = 3
+
+[node name="platform4" parent="level3" instance=ExtResource("5_7mycd")]
+position = Vector2(297, 408)
+level = 3
+
+[node name="platform5" parent="level3" instance=ExtResource("5_7mycd")]
+position = Vector2(441, 329)
+level = 3
+
+[node name="platform6" parent="level3" instance=ExtResource("5_7mycd")]
+position = Vector2(545, 275)
+level = 3
+
+[node name="platform7" parent="level3" instance=ExtResource("5_7mycd")]
+position = Vector2(777, 270)
+level = 3
+
+[node name="platform8" parent="level3" instance=ExtResource("5_7mycd")]
+position = Vector2(959, 197)
+level = 3
+
+[node name="platform9" parent="level3" instance=ExtResource("5_7mycd")]
+position = Vector2(1098, 106)
+level = 3
+
+[node name="platform10" parent="level3" instance=ExtResource("5_7mycd")]
+visible = false
+position = Vector2(148, 544)
+level = 3
+
+[node name="platform11" parent="level3" instance=ExtResource("5_7mycd")]
+visible = false
+position = Vector2(148, 544)
+level = 3
+
+[node name="finish" type="Area2D" parent="level3"]
+position = Vector2(1267, -266)
+script = ExtResource("9_kek77")
+level = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="level3/finish"]
+position = Vector2(-2, 360)
+shape = SubResource("CircleShape2D_272bh")
+
+[node name="Label" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 188.0
+offset_top = 87.0
+offset_right = 949.0
+offset_bottom = 259.0
+theme_override_colors/font_outline_color = Color(0.266667, 0.439216, 0.25098, 1)
+theme_override_constants/outline_size = 75
+theme_override_font_sizes/font_size = 126
+text = "You made it!"
+
+[connection signal="body_entered" from="level1/finish" to="CharacterBody2D" method="_on_finish_body_entered" flags=3]
+[connection signal="body_entered" from="level2/finish" to="CharacterBody2D" method="_on_finish_body_entered" flags=3]
+[connection signal="body_entered" from="level3/finish" to="CharacterBody2D" method="_on_finish_body_entered" flags=3]

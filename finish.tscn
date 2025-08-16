@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwmw2lf6xp28n"]
+
+[ext_resource type="Script" uid="uid://dgbavuksr3dd1" path="res://finish.gd" id="1_yp4eo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_272bh"]
+radius = 107.07
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_yp4eo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 360)
+shape = SubResource("CircleShape2D_272bh")

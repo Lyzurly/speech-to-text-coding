@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://b43a8rvxktimu"]
+
+[ext_resource type="Script" uid="uid://bo27nvj6ahfag" path="res://platform.gd" id="1_mi635"]
+
+[sub_resource type="Gradient" id="Gradient_5ajho"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.779104)
+colors = PackedColorArray(0.266567, 0.44, 0.2508, 1, 0.31, 0.272387, 0.2232, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mi635"]
+gradient = SubResource("Gradient_5ajho")
+fill_to = Vector2(0, 0.324786)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ajho"]
+size = Vector2(153, 107)
+
+[node name="platform" type="StaticBody2D"]
+script = ExtResource("1_mi635")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 156.0
+offset_bottom = 109.0
+texture = SubResource("GradientTexture2D_mi635")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(77.5, 55.5)
+shape = SubResource("RectangleShape2D_5ajho")
